@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B3 Infection and Response End of Unit Assessment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+
+        .fixed-boundary {
+            min-height: 200px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            width: 100%;
+            resize: none;
+            transition: border-color 0.2s;
+        }
+
+        .fixed-boundary:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .timer-sticky {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(4px);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .grade-pill {
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        
+        .question-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body class="pb-20">
+
+    <!-- Header & Timer Section -->
+    <header class="timer-sticky py-4 shadow-sm">
+        <div class="max-w-4xl mx-auto px-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-xl font-bold text-gray-800">B3 Infection and Response End of Unit Assessment</h1>
+                <p class="text-sm text-gray-500">Communicable Diseases & Drug Development</p>
+            </div>
+            <div id="timer-container" class="text-right">
+                <div class="text-2xl font-mono font-bold text-blue-600" id="timer">30:00</div>
+                <div class="w-32 bg-gray-200 rounded-full h-1.5 mt-1">
+                    <div id="timer-progress" class="bg-blue-600 h-1.5 rounded-full transition-all duration-1000" style="width: 100%"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 mt-8">
+        
+        <!-- Intro -->
+        <div class="mb-8 p-4 bg-blue-50 border-l-4 border-blue-500 rounded-r-lg">
+            <p class="text-blue-800 text-sm">
+                <strong>Instructions:</strong> Read the scenarios carefully. Provide structured, evaluative answers in the boxes provided. Once you submit, the system will mark your work based on key scientific terminology and logical flow.
+            </p>
+        </div>
+
+        <form id="worksheet-form">
+            <!-- Question 1 -->
+            <div class="question-card">
+                <div class="flex justify-between items-start mb-4">
+                    <h2 class="text-lg font-bold text-gray-800">Question 1: Vaccination</h2>
+                    <span class="text-sm font-semibold text-gray-400">[6 Marks]</span>
+                </div>
+                <p class="text-gray-700 mb-4">
+                    During the COVID-19 pandemic, several vaccines were developed to protect people from becoming seriously ill. These vaccines contained a harmless form of genetic material from the virus, which stimulated an immune response in the body. 
+                    <br><br>
+                    <strong>Evaluate how vaccination helps protect individuals and populations from viral infections like COVID-19.</strong>
+                </p>
+                <textarea id="q1" class="fixed-boundary" placeholder="Type your response here..."></textarea>
+                <div id="feedback-q1" class="mt-4 hidden"></div>
+            </div>
+
+            <!-- Question 2 -->
+            <div class="question-card">
+                <div class="flex justify-between items-start mb-4">
+                    <h2 class="text-lg font-bold text-gray-800">Question 2: Thalidomide & Drug Testing</h2>
+                    <span class="text-sm font-semibold text-gray-400">[6 Marks]</span>
+                </div>
+                <p class="text-gray-700 mb-4">
+                    In the 1950s, a drug called thalidomide was prescribed to pregnant women to treat morning sickness. The drug had not been properly tested for use during pregnancy and caused severe birth defects in thousands of babies. 
+                    <br><br>
+                    <strong>Evaluate how the thalidomide tragedy changed the way new drugs are tested today. Discuss ethical implications, preclinical/clinical trials, and modern safety procedures.</strong>
+                </p>
+                <textarea id="q2" class="fixed-boundary" placeholder="Type your response here..."></textarea>
+                <div id="feedback-q2" class="mt-4 hidden"></div>
+            </div>
+
+            <!-- Question 3 -->
+            <div class="question-card">
+                <div class="flex justify-between items-start mb-4">
+                    <h2 class="text-lg font-bold text-gray-800">Question 3: Malaria Control</h2>
+                    <span class="text-sm font-semibold text-gray-400">[6 Marks]</span>
+                </div>
+                <p class="text-gray-700 mb-4">
+                    Malaria is a serious disease which is spread by female Anopheles mosquitoes. In some countries, health authorities use different methods to control the spread of the disease. 
+                    <br><br>
+                    <strong>Evaluate the effectiveness of different methods used to prevent and treat malaria.</strong>
+                </p>
+                <textarea id="q3" class="fixed-boundary" placeholder="Type your response here..."></textarea>
+                <div id="feedback-q3" class="mt-4 hidden"></div>
+            </div>
+
+            <!-- Question 4 -->
+            <div class="question-card">
+                <div class="flex justify-between items-start mb-4">
+                    <h2 class="text-lg font-bold text-gray-800">Question 4: White Blood Cells</h2>
+                    <span class="text-sm font-semibold text-gray-400">[6 Marks]</span>
+                </div>
+                <p class="text-gray-700 mb-4">
+                    A doctor is studying how patients recover from bacterial and viral infections. She notices that some patients recover quickly, while others take longer, depending on how effectively their white blood cells respond. 
+                    <br><br>
+                    <strong>Evaluate the different ways white blood cells help defend the body against pathogens.</strong>
+                </p>
+                <textarea id="q4" class="fixed-boundary" placeholder="Type your response here..."></textarea>
+                <div id="feedback-q4" class="mt-4 hidden"></div>
+            </div>
+
+            <div class="flex justify-center mb-10">
+                <button type="button" id="submit-btn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-12 rounded-full shadow-lg transition duration-200 transform hover:scale-105">
+                    Submit Worksheet
+                </button>
+            </div>
+        </form>
+
+        <!-- Final Results Section -->
+        <div id="results-card" class="hidden question-card bg-gradient-to-br from-gray-900 to-gray-800 text-white">
+            <h2 class="text-2xl font-bold mb-6 text-center">Final Assessment Report</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="p-4 bg-white/10 rounded-xl">
+                    <p class="text-gray-400 text-sm uppercase">Total Score</p>
+                    <p class="text-4xl font-bold" id="total-score">0 / 24</p>
+                </div>
+                <div class="p-4 bg-white/10 rounded-xl">
+                    <p class="text-gray-400 text-sm uppercase">Percentage</p>
+                    <p class="text-4xl font-bold" id="total-percent">0%</p>
+                </div>
+                <div class="p-4 bg-white/10 rounded-xl">
+                    <p class="text-gray-400 text-sm uppercase">Grade</p>
+                    <p class="text-4xl font-bold text-yellow-400" id="final-grade">-</p>
+                </div>
+            </div>
+            <div class="mt-8 text-center">
+                <button onclick="window.location.reload()" class="text-sm underline text-gray-400 hover:text-white">Restart Assessment</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // State Management
+        let timeLeft = 30 * 60; // 30 minutes in seconds
+        let timerInterval;
+        const totalMarksPossible = 24;
+
+        // Start Timer
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerDisplay();
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    handleSubmit();
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            const timerEl = document.getElementById('timer');
+            const progressEl = document.getElementById('timer-progress');
+            
+            timerEl.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            
+            const percentage = (timeLeft / (30 * 60)) * 100;
+            progressEl.style.width = `${percentage}%`;
+            
+            if (timeLeft < 300) { // Under 5 minutes
+                timerEl.classList.remove('text-blue-600');
+                timerEl.classList.add('text-red-600');
+                progressEl.classList.replace('bg-blue-600', 'bg-red-600');
+            }
+        }
+
+        // Marking Logic
+        const criteria = [
+            {
+                id: 'q1',
+                keywords: [
+                    { term: /antigen/i, points: 1, feedback: 'Mentioned antigens triggering the response.' },
+                    { term: /antibodies/i, points: 1, feedback: 'Correctly identified antibody production.' },
+                    { term: /memory cell/i, points: 1, feedback: 'Discussed memory cells for long-term immunity.' },
+                    { term: /herd immunity/i, points: 1, feedback: 'Evaluated the protection of the population via herd immunity.' },
+                    { term: /secondary/i, points: 1, feedback: 'Explained the rapid secondary response.' },
+                    { term: /immune system|white blood cell/i, points: 1, feedback: 'Linked vaccination to immune system stimulation.' }
+                ]
+            },
+            {
+                id: 'q2',
+                keywords: [
+                    { term: /preclinical/i, points: 1, feedback: 'Discussed animal/cell testing stage.' },
+                    { term: /clinical/i, points: 1, feedback: 'Discussed human volunteer trials.' },
+                    { term: /safety|toxicity/i, points: 1, feedback: 'Identified testing for side effects/safety.' },
+                    { term: /efficacy/i, points: 1, feedback: 'Mentioned testing to see if the drug works.' },
+                    { term: /dosage/i, points: 1, feedback: 'Noted the importance of finding the right dose.' },
+                    { term: /pregnant|embryo/i, points: 1, feedback: 'Evaluated the specific need to test for effects on unborn babies.' }
+                ]
+            },
+            {
+                id: 'q3',
+                keywords: [
+                    { term: /nets|bednet/i, points: 1, feedback: 'Physical barriers (nets) discussed.' },
+                    { term: /vector/i, points: 1, feedback: 'Identified mosquito as a vector.' },
+                    { term: /insecticide/i, points: 1, feedback: 'Mentioned chemical control (insecticide).' },
+                    { term: /stagnant water|breeding/i, points: 1, feedback: 'Evaluated removal of breeding grounds.' },
+                    { term: /antimalarial|drug/i, points: 1, feedback: 'Discussed treatment via medication.' },
+                    { term: /vaccin/i, points: 1, feedback: 'Mentioned recent vaccine developments/limitations.' }
+                ]
+            },
+            {
+                id: 'q4',
+                keywords: [
+                    { term: /phagocytosis|engulf/i, points: 2, feedback: 'Detailed the process of phagocytes engulfing pathogens.' },
+                    { term: /antibodies/i, points: 1, feedback: 'Identified lymphocyte antibody production.' },
+                    { term: /antitoxin/i, points: 1, feedback: 'Discussed neutralization of bacterial toxins.' },
+                    { term: /specific/i, points: 1, feedback: 'Recognized specific vs non-specific defense.' },
+                    { term: /protein/i, points: 1, feedback: 'Correctly identified antibodies as proteins.' }
+                ]
+            }
+        ];
+
+        function calculateGrade(percentage) {
+            if (percentage >= 75) return "Grade 9";
+            if (percentage >= 70) return "Grade 8";
+            if (percentage >= 60) return "Grade 7";
+            if (percentage >= 50) return "Grade 6";
+            if (percentage >= 45) return "Grade 5";
+            if (percentage >= 40) return "Grade 4";
+            if (percentage >= 30) return "Grade 3";
+            if (percentage >= 20) return "Grade 2";
+            if (percentage >= 10) return "Grade 1";
+            return "U";
+        }
+
+        function handleSubmit() {
+            clearInterval(timerInterval);
+            let totalScore = 0;
+
+            criteria.forEach(q => {
+                const text = document.getElementById(q.id).value;
+                const feedbackDiv = document.getElementById(`feedback-${q.id}`);
+                feedbackDiv.innerHTML = '';
+                feedbackDiv.classList.remove('hidden');
+                
+                let qScore = 0;
+                let feedbackHTML = '<h4 class="font-bold text-sm mb-2 text-gray-600">Examiner Feedback:</h4><ul class="text-xs space-y-1">';
+
+                q.keywords.forEach(k => {
+                    if (k.term.test(text)) {
+                        qScore += k.points;
+                        feedbackHTML += `<li class="text-green-600">✓ ${k.feedback} (+${k.points})</li>`;
+                    }
+                });
+
+                // Cap score at 6
+                qScore = Math.min(qScore, 6);
+                totalScore += qScore;
+
+                if (qScore === 0) feedbackHTML += `<li class="text-red-500">No key concepts identified. Ensure you use specific scientific terminology.</li>`;
+                
+                feedbackHTML += `</ul><div class="mt-2 font-bold text-gray-800">Score: ${qScore}/6</div>`;
+                feedbackDiv.innerHTML = feedbackHTML;
+                feedbackDiv.className = "mt-4 p-4 rounded-lg bg-gray-50 border border-gray-200";
+
+                // Disable input
+                document.getElementById(q.id).disabled = true;
+            });
+
+            const percent = ((totalScore / totalMarksPossible) * 100).toFixed(1);
+            const grade = calculateGrade(parseFloat(percent));
+
+            // Display Results
+            document.getElementById('total-score').textContent = `${totalScore} / ${totalMarksPossible}`;
+            document.getElementById('total-percent').textContent = `${percent}%`;
+            document.getElementById('final-grade').textContent = grade;
+            document.getElementById('results-card').classList.remove('hidden');
+            document.getElementById('submit-btn').classList.add('hidden');
+            
+            // Scroll to top
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        // Initialize
+        document.getElementById('submit-btn').addEventListener('click', () => {
+            if (confirm("Are you sure you want to submit? You cannot change your answers afterward.")) {
+                handleSubmit();
+            }
+        });
+
+        window.onload = startTimer;
+    </script>
+</body>
+</html>
